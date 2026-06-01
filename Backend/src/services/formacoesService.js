@@ -1,35 +1,36 @@
-import { formacoes } from "../data/formacoesData.js";
+import prisma from "../lib/prisma.js";
 
-export const listarFormacoes = () => formacoes;
-
-export function buscarFormacao(id) {
-    return formacoes.find(f => f.id == id);
+export async function listarFormacoes() {
+  return await prisma.formacao.findMany();
 }
 
-export function criarFormacao(data) {
-    const id = Date.now();
-
-    const nova = { id, ...data };
-    formacoes.push(nova);
-
-    return nova;
+export async function buscarFormacao(id) {
+  return await prisma.formacao.findUnique({
+    where: {
+      id: Number(id)
+    }
+  });
 }
 
-export function atualizarFormacao(id, data) {
-    const formacao = buscarFormacao(id);
-    if (!formacao) return null;
-
-    const antigo = formacao.curso;
-
-    Object.assign(formacao, data);
-
-    return { antigo, atualizado: formacao };
+export async function criarFormacao(data) {
+  return await prisma.formacao.create({
+    data
+  });
 }
 
-export function deletarFormacao(id) {
-    const index = formacoes.findIndex(f => f.id == id);
+export async function atualizarFormacao(id, data) {
+  return await prisma.formacao.update({
+    where: {
+      id: Number(id)
+    },
+    data
+  });
+}
 
-    if (index === -1) return null;
-
-    return formacoes.splice(index, 1)[0];
+export async function deletarFormacao(id) {
+  return await prisma.formacao.delete({
+    where: {
+      id: Number(id)
+    }
+  });
 }

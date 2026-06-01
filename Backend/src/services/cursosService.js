@@ -1,38 +1,36 @@
-import { cursos } from "../data/cursosData.js";
+import prisma from "../lib/prisma.js";
 
-export const listarCursos = () => cursos;
-
-export function buscarCurso(id) {
-    return cursos.find(c => c.id == id);
+export async function listarCursos() {
+  return await prisma.curso.findMany();
 }
 
-export function criarCurso(data) {
-    const id = Date.now();
-
-    const novo = { id, ...data };
-    cursos.push(novo);
-
-    return novo;
+export async function buscarCurso(id) {
+  return await prisma.curso.findUnique({
+    where: {
+      id: Number(id)
+    }
+  });
 }
 
-export function atualizarCurso(id, data) {
-    const curso = buscarCurso(id);
-    if (!curso) return null;
-
-    const antigo = curso.titulo;
-
-    Object.assign(curso, data);
-
-    return {
-        antigo,
-        atualizado: curso
-    };
+export async function criarCurso(data) {
+  return await prisma.curso.create({
+    data
+  });
 }
 
-export function deletarCurso(id) {
-    const index = cursos.findIndex(c => c.id == id);
+export async function atualizarCurso(id, data) {
+  return await prisma.curso.update({
+    where: {
+      id: Number(id)
+    },
+    data
+  });
+}
 
-    if (index === -1) return null;
-
-    return cursos.splice(index, 1)[0];
+export async function deletarCurso(id) {
+  return await prisma.curso.delete({
+    where: {
+      id: Number(id)
+    }
+  });
 }

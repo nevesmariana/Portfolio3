@@ -1,35 +1,47 @@
-import * as service from "../services/formacoesService.js";
+import * as services from "../services/formacoesService.js";
 
-export const getFormacoes = (req, res) => {
-    res.json(service.listarFormacoes());
-};
+export async function getFormacoes(req, res) {
+  const formacoes = await services.listarFormacoes();
+  res.json(formacoes);
+}
 
-export const getFormacaoById = (req, res) => {
-    const result = service.buscarFormacao(req.params.id);
+export async function getFormacaoById(req, res) {
+  const formacao = await services.buscarFormacao(req.params.id);
 
-    if (!result) return res.status(404).json({ erro: "Não encontrado" });
+  if (!formacao) {
+    return res.status(404).json({
+      erro: "Formação não encontrada"
+    });
+  }
 
-    res.json(result);
-};
+  res.json(formacao);
+}
 
-export const postFormacao = (req, res) => {
-    const nova = service.criarFormacao(req.body);
+export async function postFormacao(req, res) {
+  try {
+    console.log("BODY RECEBIDO:", req.body);
+    const formacao = await services.criarFormacao(req.body);
+    res.status(201).json(formacao);
+  } catch (error) {
+    console.error(error);
 
-    res.status(201).json(nova);
-};
+    res.status(500).json({
+      erro: error.message
+    });
+  }
+}
 
-export const patchFormacao = (req, res) => {
-    const result = service.atualizarFormacao(req.params.id, req.body);
+export async function patchFormacao(req, res) {
+  const formacao = await services.atualizarFormacao(
+    req.params.id,
+    req.body
+  );
 
-    if (!result) return res.status(404).json({ erro: "Não encontrado" });
+  res.json(formacao);
+}
 
-    res.json(result);
-};
+export async function deleteFormacao(req, res) {
+  await services.deletarFormacao(req.params.id);
 
-export const deleteFormacao = (req, res) => {
-    const result = service.deletarFormacao(req.params.id);
-
-    if (!result) return res.status(404).json({ erro: "Não encontrado" });
-
-    res.json(result);
-};
+  res.sendStatus(204);
+}

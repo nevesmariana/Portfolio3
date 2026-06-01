@@ -215,6 +215,7 @@ form button {
     margin-top: 5px;
 }
 
+
 /* ===========================
    CERTIFICADOS
 =========================== */
@@ -287,6 +288,32 @@ form button {
     background-color: #0b1f3a;
     color: #fff;
     padding: 15px;
+}
+
+.contact-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #dcdcdc;
+}
+
+.contact-section {
+    flex: 1;
+}
+
+.footer-vinho {
+    background-color: #0b1f3a;
+}
+
+#toggleFormBtn,
+#toggleCursoFormBtn,
+#toggleCompetenciaFormBtn,
+#toggleFormacaoFormBtn {
+    display: none;
+}
+
+.exibe {
+    display: inline-block !important;
 }
 
 /* ===========================

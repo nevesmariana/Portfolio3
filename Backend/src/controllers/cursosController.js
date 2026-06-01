@@ -1,35 +1,44 @@
-import * as service from "../services/cursosService.js";
+import * as services from "../services/cursosService.js";
 
-export const getCursos = (req, res) => {
-    res.json(service.listarCursos());
-};
+export async function getCursos(req, res) {
+  const cursos = await services.listarCursos();
+  res.json(cursos);
+}
 
-export const getCursoById = (req, res) => {
-    const result = service.buscarCurso(req.params.id);
+export async function getCursoById(req, res) {
+  const curso = await services.buscarCurso(req.params.id);
 
-    if (!result) return res.status(404).json({ erro: "Curso não encontrado" });
+  if (!curso) {
+    return res.status(404).json({
+      erro: "Curso não encontrado"
+    });
+  }
 
-    res.json(result);
-};
+  res.json(curso);
+}
 
-export const postCurso = (req, res) => {
-    const novo = service.criarCurso(req.body);
+export async function postCurso(req, res) {
+  console.log(req.body);
+  console.log(req.file);
+  const curso = await services.criarCurso({
+    titulo: req.body.titulo,
+    descricao: req.body.descricao,
+    link: `/uploads/${req.file.filename}`
+  });
+  res.status(201).json(curso);
+}
 
-    res.status(201).json(novo);
-};
+export async function patchCurso(req, res) {
+  const curso = await services.atualizarCurso(
+    req.params.id,
+    req.body
+  );
 
-export const patchCurso = (req, res) => {
-    const result = service.atualizarCurso(req.params.id, req.body);
+  res.json(curso);
+}
 
-    if (!result) return res.status(404).json({ erro: "Curso não encontrado" });
+export async function deleteCurso(req, res) {
+  await services.deletarCurso(req.params.id);
 
-    res.json(result);
-};
-
-export const deleteCurso = (req, res) => {
-    const result = service.deletarCurso(req.params.id);
-
-    if (!result) return res.status(404).json({ erro: "Curso não encontrado" });
-
-    res.json(result);
-};
+  res.sendStatus(204);
+}

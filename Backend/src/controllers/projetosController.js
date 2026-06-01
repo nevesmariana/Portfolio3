@@ -1,35 +1,43 @@
-import * as service from "../services/projetosService.js";
+import * as services from "../services/projetosService.js";
 
-export const getProjetos = (req, res) => {
-    res.json(service.listarProjetos());
-};
+export async function getProjetos(req, res) {
+  const projetos = await services.listarProjetos();
+  res.json(projetos);
+}
 
-export const getProjetoById = (req, res) => {
-    const result = service.buscarProjeto(req.params.id);
+export async function getProjetoById(req, res) {
+  const projeto = await services.buscarProjeto(req.params.id);
 
-    if (!result) return res.status(404).json({ erro: "Projeto não encontrado" });
+  if (!projeto) {
+    return res.status(404).json({
+      erro: "Projeto não encontrado"
+    });
+  }
 
-    res.json(result);
-};
+  res.json(projeto);
+}
 
-export const postProjeto = (req, res) => {
-    const novo = service.criarProjeto(req.body);
+export async function postProjeto(req, res) {
+  const projeto = await services.criarProjeto({
+    titulo: req.body.titulo,
+    descricao: req.body.descricao,
+    link: req.body.link,
+    img: `/uploads/${req.file.filename}`
+  });
+  res.status(201).json(projeto);
+}
 
-    res.status(201).json(novo);
-};
+export async function patchProjeto(req, res) {
+  const projeto = await services.atualizarProjeto(
+    req.params.id,
+    req.body
+  );
 
-export const patchProjeto = (req, res) => {
-    const result = service.atualizarProjeto(req.params.id, req.body);
+  res.json(projeto);
+}
 
-    if (!result) return res.status(404).json({ erro: "Projeto não encontrado" });
+export async function deleteProjeto(req, res) {
+  await services.deletarProjeto(req.params.id);
 
-    res.json(result);
-};
-
-export const deleteProjeto = (req, res) => {
-    const result = service.deletarProjeto(req.params.id);
-
-    if (!result) return res.status(404).json({ erro: "Projeto não encontrado" });
-
-    res.json(result);
-};
+  res.sendStatus(204);
+}

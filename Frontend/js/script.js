@@ -1,8 +1,8 @@
 import { fetchData } from "./api.js";
 import { renderizarCompetencias } from "./render/competencia.js";
-import { renderizarProjetos } from "./render/projetos.js";
-import { renderizarCertificados } from "./render/certificados.js";
-import { renderizarFormacoes } from "./render/formacoes.js";
+import { renderizarProjetos, configurarProjetos } from "./render/projetos.js";
+import { renderizarCertificados, configurarCertificados } from "./render/certificados.js";
+import { renderizarFormacoes, configurarFormacoes } from "./render/formacoes.js";
 
 // Variável de estado do Admin
 let admin = false;
@@ -14,9 +14,9 @@ function getGreeting() {
     const el = document.getElementById("greeting");
     if (!el) return;
     const hour = new Date().getHours();
-    if (hour < 12) el.textContent = "Bom dia, seja bem-vinda!";
-    else if (hour < 18) el.textContent = "Boa tarde, seja bem-vinda!";
-    else el.textContent = "Boa noite, seja bem-vinda!";
+    if (hour < 12) el.textContent = "Bom dia, seja bem-vindo(a)!";
+    else if (hour < 18) el.textContent = "Boa tarde, seja bem-vindo(a)!";
+    else el.textContent = "Boa noite, seja bem-vindo(a)!";
 }
 
 // =========================
@@ -24,10 +24,26 @@ function getGreeting() {
 // =========================
 function ativarAdmin() {
     const senha = prompt("Senha admin:");
+
     if (senha === "1234") {
         admin = true;
+
         alert("Modo admin ativado!");
+
+        // MOSTRAR BOTÕES
+        document.getElementById("toggleFormBtn")?.classList.add("exibe");
+        document.getElementById("toggleCursoFormBtn")?.classList.add("exibe");
+        document.getElementById("toggleCompetenciaFormBtn")?.classList.add("exibe");
+        document.getElementById("toggleFormacaoFormBtn")?.classList.add("exibe");
+
         atualizarTela();
+
+        document
+            .getElementById(
+                "toggleCompetenciaFormBtn"
+            )
+            ?.classList.add("exibe");
+
     } else {
         alert("Senha incorreta");
     }
@@ -46,9 +62,9 @@ if (logo) {
     });
 }
 
-// =========================
-// CARREGAMENTO DE DADOS (INIT)
-// =========================
+// =======================
+// CARREGAMENTO DE DADOS
+// =======================
 async function init() {
     // Busca todos os dados simultaneamente
     const [competencias, projetos, certificados, formacoes] = await Promise.all([
@@ -62,8 +78,11 @@ async function init() {
     // Renderiza passando o estado do admin para as funções
     renderizarCompetencias(competencias, admin);
     renderizarProjetos(projetos, admin);
+    configurarProjetos(admin, atualizarTela);
     renderizarCertificados(certificados, admin);
+    configurarCertificados(admin, atualizarTela);
     renderizarFormacoes(formacoes, admin);
+    configurarFormacoes(admin, atualizarTela);
 }
 
 // =========================
@@ -81,6 +100,6 @@ function atualizarTela() {
     init();
 }
 
-// Inicialização
 getGreeting();
 init();
+

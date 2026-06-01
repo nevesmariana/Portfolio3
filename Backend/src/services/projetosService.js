@@ -1,38 +1,36 @@
-import { projetos } from "../data/projetosData.js";
+import prisma from "../lib/prisma.js";
 
-export const listarProjetos = () => projetos;
-
-export function buscarProjeto(id) {
-    return projetos.find(p => p.id == id);
+export async function listarProjetos() {
+  return await prisma.projeto.findMany();
 }
 
-export function criarProjeto(data) {
-    const id = Date.now();
-
-    const novo = { id, ...data };
-    projetos.push(novo);
-
-    return novo;
+export async function buscarProjeto(id) {
+  return await prisma.projeto.findUnique({
+    where: {
+      id: Number(id)
+    }
+  });
 }
 
-export function atualizarProjeto(id, data) {
-    const projeto = buscarProjeto(id);
-    if (!projeto) return null;
-
-    const antigo = projeto.titulo;
-
-    Object.assign(projeto, data);
-
-    return {
-        antigo,
-        atualizado: projeto
-    };
+export async function criarProjeto(data) {
+  return await prisma.projeto.create({
+    data
+  });
 }
 
-export function deletarProjeto(id) {
-    const index = projetos.findIndex(p => p.id == id);
+export async function atualizarProjeto(id, data) {
+  return await prisma.projeto.update({
+    where: {
+      id: Number(id)
+    },
+    data
+  });
+}
 
-    if (index === -1) return null;
-
-    return projetos.splice(index, 1)[0];
+export async function deletarProjeto(id) {
+  return await prisma.projeto.delete({
+    where: {
+      id: Number(id)
+    }
+  });
 }

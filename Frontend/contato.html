@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="/Frontend/css/style.css">
 </head>
 
-<body>
+<body class="contact-page">
 
     <!-- HEADER FIXO -->
     <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
@@ -25,7 +25,11 @@
             <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
                 <ul class="navbar-nav">
                     <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">Contato</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="adminContato">
+                            Contato
+                        </a>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -34,33 +38,61 @@
     <section class="contact-section py-5">
         <div class="container">
             <div class="row justify-content-center">
-
+    
                 <div class="col-md-6">
                     <div class="card contact-card p-4 text-center">
+    
                         <h3 class="mb-4">Meus Contatos</h3>
-                        <div class="contact-item">
-                            <i class="bi bi-github contact-icon"></i>
-                            <p>GitHub</p>
-                            <a href="https://github.com/nevesmariana" target="_blank" class="btn btn-custom">Acessar</a>
+    
+                        <div id="contatos-container"></div>
+
+                        <div class="text-center mb-4">
+                            <button id="toggleContatoFormBtn"
+                                    class="btn btn-custom d-none">
+                                + Adicionar Contato
+                            </button>
                         </div>
-                        <div class="contact-item">
-                            <i class="bi bi-linkedin contact-icon"></i>
-                            <p>LinkedIn</p>
-                            <a href="https://www.linkedin.com/in/mariana-neves-33a4b1350/" target="_blank"
-                                class="btn btn-custom">Acessar</a>
+                        
+                        <div id="formContatoWrapper" style="display:none;">
+                            <form id="formContato" class="d-flex flex-column gap-2">
+                        
+                                <input type="text"
+                                       id="nome"
+                                       placeholder="Nome"
+                                       required>
+                        
+                                <input type="text"
+                                       id="icone"
+                                       placeholder="Ícone bootstrap"
+                                       required>
+                        
+                                <input type="text"
+                                       id="link"
+                                       placeholder="Link"
+                                       required>
+                        
+                                <input type="text"
+                                       id="botao"
+                                       placeholder="Texto botão"
+                                       required>
+                        
+                                <button type="submit" class="btn btn-custom">
+                                    Salvar
+                                </button>
+                        
+                            </form>
                         </div>
-                        <div class="contact-item">
-                            <i class="bi bi-envelope-fill contact-icon"></i>
-                            <p>E-mail</p>
-                            <a href="mailto:nevesmariana2717@gmail.com" class="btn btn-custom">Enviar</a>
-                        </div>
+    
                     </div>
                 </div>
+    
             </div>
         </div>
     </section>
 
     <footer class="footer-vinho py-3 text-center text-white">© 2026 Mariana Neves de Souza</footer>
+
+    <script type="module" src="./js/render/contato.js"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>

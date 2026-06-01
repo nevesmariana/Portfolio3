@@ -1,36 +1,39 @@
-import * as service from "../services/competenciasService.js";
+import * as services from "../services/competenciasService.js";
 
-export const getCompetencias = (req, res) => {
-    res.json(service.listarCompetencias());
-};
+export async function getCompetencias(req, res) {
+  const competencias = await services.listarCompetencias();
+  res.json(competencias);
+}
 
-export const getCompetenciaById = (req, res) => {
-    const comp = service.buscarCompetencia(req.params.id);
+export async function getCompetenciaById(req, res) {
+  const competencia = await services.buscarCompetencia(req.params.id);
 
-    if (!comp) return res.status(404).json({ erro: "Não encontrado" });
+  if (!competencia) {
+    return res.status(404).json({
+      erro: "Competência não encontrada"
+    });
+  }
 
-    res.json(comp);
-};
+  res.json(competencia);
+}
 
-export const postCompetencia = (req, res) => {
-    const nova = service.criarCompetencia(req.body);
-    res.status(201).json(nova);
-};
+export async function postCompetencia(req, res) {
+  const competencia = await services.criarCompetencia(req.body);
 
-export const patchCompetencia = (req, res) => {
-    const atualizada = service.atualizarCompetencia(req.params.id, req.body);
+  res.status(201).json(competencia);
+}
 
-    if (!atualizada)
-        return res.status(404).json({ erro: "Não encontrado" });
+export async function patchCompetencia(req, res) {
+  const competencia = await services.atualizarCompetencia(
+    req.params.id,
+    req.body
+  );
 
-    res.json(atualizada);
-};
+  res.json(competencia);
+}
 
-export const deleteCompetencia = (req, res) => {
-    const deletada = service.deletarCompetencia(req.params.id);
+export async function deleteCompetencia(req, res) {
+  await services.deletarCompetencia(req.params.id);
 
-    if (!deletada)
-        return res.status(404).json({ erro: "Não encontrado" });
-
-    res.json(deletada);
-};
+  res.sendStatus(204);
+}

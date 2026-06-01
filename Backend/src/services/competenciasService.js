@@ -1,35 +1,36 @@
-import { competencias } from "../data/competenciasData.js";
+import prisma from "../lib/prisma.js";
 
-export const listarCompetencias = () => competencias;
-
-export function buscarCompetencia(id) {
-    return competencias.find(c => c.id == id);
+export async function listarCompetencias() {
+  return await prisma.competencia.findMany();
 }
 
-export function criarCompetencia(data) {
-    const nova = {
-        id: Date.now(),
-        ...data
-    };
-
-    competencias.push(nova);
-    return nova;
+export async function buscarCompetencia(id) {
+  return await prisma.competencia.findUnique({
+    where: {
+      id: Number(id)
+    }
+  });
 }
 
-export function atualizarCompetencia(id, data) {
-    const comp = buscarCompetencia(id);
-
-    if (!comp) return null;
-
-    Object.assign(comp, data);
-
-    return comp;
+export async function criarCompetencia(data) {
+  return await prisma.competencia.create({
+    data
+  });
 }
 
-export function deletarCompetencia(id) {
-    const index = competencias.findIndex(c => c.id == id);
+export async function atualizarCompetencia(id, data) {
+  return await prisma.competencia.update({
+    where: {
+      id: Number(id)
+    },
+    data
+  });
+}
 
-    if (index === -1) return null;
-
-    return competencias.splice(index, 1)[0];
+export async function deletarCompetencia(id) {
+  return await prisma.competencia.delete({
+    where: {
+      id: Number(id)
+    }
+  });
 }
